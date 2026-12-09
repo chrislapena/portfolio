@@ -730,3 +730,16 @@ svg.sol-f { width: 153.54px; height: 29.16px; overflow: visible; color: var(--in
 /* case study 3 prototype: the viewport has ONE fixed rounded edge, the same on every screen and at every scroll position, equal to the corner of the screen PNGs
    (20px on the 1440px design = 20/1440 of the viewport width). Transparent behind it, so nothing white can show in the corners. */
 .p3-viewport[data-proto3] { background: transparent; border-radius: calc(var(--p3-w, 923px) * 20 / 1440); }
+
+/* ---------- case study 5: the Social Queues prototype. 1440 x 1058 screens, so the viewport takes exactly that shape ---------- */
+.p3-slot--cs5, .p3-slot--cs5 .p3-viewport { aspect-ratio: 1440 / 1058; }
+.p3-viewport[data-proto5] { border-radius: calc(var(--p3-w, 923px) * 20 / 1440); overflow: hidden; isolation: isolate; }
+.p5-list { position: absolute; z-index: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; background: #fff; }
+.p5-list::-webkit-scrollbar { display: none; }
+.p5-nav { display: none; position: absolute; left: 0; top: 0; width: 20%; height: 100%; z-index: 2; background: 0 0 / 100% 100% no-repeat; }
+.p5-nav.is-active { display: block; }
+.p5-all { cursor: pointer; }
+.p5-next { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 3; opacity: 0; pointer-events: none; border: 0; border-radius: 6px; padding: 8px 16px; background: #2175a6; color: #fff; font: inherit; font-size: 13px; }
+.p5-next:focus-visible { opacity: 1; }
+.proto-box--cs5 { height: auto; min-height: 760px; padding-top: 40px; padding-bottom: 40px; background-size: cover; }
+@media (max-width: 900px) { .proto-box--cs5 { min-height: 0; padding-top: 32px; padding-bottom: 32px; } }
