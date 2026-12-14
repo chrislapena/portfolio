@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Queues - Chris Lapena</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chris Lapena">
+<meta property="og:title" content="Social Queues - Chris Lapena">
+<meta property="og:description" content="Simplified complex enterprise social publishing across thousands of locations.">
+<meta property="og:url" content="https://chrislapena.com/social-queues">
+<meta property="og:image" content="https://chrislapena.com/assets/thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social Queues - Chris Lapena">
+<meta name="twitter:description" content="Simplified complex enterprise social publishing across thousands of locations.">
+<meta name="twitter:image" content="https://chrislapena.com/assets/thumbnail.jpg">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="description" content="Simplifying complex enterprise social publishing across thousands of locations">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;900&family=Italiana&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/case-study-5/hero-bg-v2.jpg">
+<link rel="preload" as="image" href="assets/case-study-5/hero-mock-v4.png">
+<link rel="stylesheet" href="assets/case-study.css?v=20261209">
+<link rel="stylesheet" href="assets/view-toggle.css?v=3">
+<style>
+  /* Key Learnings diagrams: click to expand in an overlay */
+  .zoomable { position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(20, 24, 33, 0.1); border-radius: 8px; background: #fff; overflow: hidden; cursor: zoom-in; font: inherit; color: inherit; text-align: left;
+    transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
+  .zoomable:hover { border-color: rgba(20, 24, 33, 0.22); }
+  .zoomable:focus-visible { outline: none; }
+  .zoomable:focus-visible { box-shadow: 0 0 0 3px rgba(54, 148, 202, 0.55); }
+  .zoomable .zoom-badge { position: absolute; right: 10px; top: 10px; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; background: rgba(20, 24, 33, 0.82); color: #fff; font: 500 12px/1 -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif; letter-spacing: 0.01em; pointer-events: none; }
+  .lightbox { position: fixed; inset: 0; z-index: 9999; display: none; place-items: center; padding: 3vh 3vw; background: rgba(10, 12, 18, 0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .lightbox.is-open { display: grid; animation: lb-in .22s ease-out; }
+  .lightbox__stage { max-width: 100%; max-height: 100%; overflow: auto; border-radius: 14px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5); }
+  .lightbox__stage img { display: block; width: min(1900px, 94vw); max-width: none; height: auto; background: #fff; }
+  .lightbox__close { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: none; transition: opacity .15s ease; }
+  .lightbox__close:hover { background: none; opacity: 0.7; }
+  .lightbox__close:focus-visible { outline: 3px solid rgba(54, 148, 202, 0.7); outline-offset: 2px; }
+  @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 760px) { .lightbox { padding: 64px 0 16px; } .lightbox__stage { border-radius: 0; } .lightbox__stage img { width: 1280px; } }
+  @media (prefers-reduced-motion: reduce) { .lightbox.is-open { animation: none; } .zoomable { transition: none; } }
+</style>
+</head>
+<body>
+
+  <header class="nav">
+    <canvas id="nav-gradient" class="nav-gradient-canvas"></canvas>
+    <a class="nav-back" href="./">← Back</a>
+    <div class="view-toggle" role="tablist" aria-label="Choose a view">
+      <button type="button" role="tab" data-view="story" aria-selected="true">Case Study</button>
+      <button type="button" role="tab" data-view="prototype" aria-selected="false">Prototype</button>
+    </div>
+  </header>
+
+  <div class="band band--img band--stack band--r10" style="background-image:url(assets/case-study-5/hero-bg-v2.jpg)">
+    <img class="band-mock" src="assets/case-study-5/hero-mock-v4.png" alt="Social Queues — overview mockups" width="647" height="348">
+  </div>
+
+  <main>
+    <section class="row intro" style="margin-bottom:0">
+      <div class="intro-left">
+        <div class="brand">
+          <img src="assets/case-study-1/bitmap.png" alt="" width="32" height="32">
+          <span>Reputation</span>
+        </div>
+        <h1 class="title">Social Queues</h1>
+        <div class="chips">
+          <span class="chip">Web</span>
+          <span class="chip">Social</span>
+          <span class="chip">Scalability</span>
+        </div>
+      </div>
+      <div class="intro-right">
+        <div class="bar"></div>
+        <p class="lede">Simplifying complex enterprise social publishing across thousands of locations</p>
+      </div>
+    </section>
+
+    <section class="row" style="margin-top:143px">
+      <h2 class="section">Overview</h2>
+      <div class="col">
+        <p class="sub">About Reputation</p>
+        <p>Reputation is a SaaS platform that helps businesses manage customer experience and online reputation by centralizing reviews, surveys, sentiment analysis, social engagement, and operational workflows.</p>
+        <p class="sub" style="margin-top:54px">About Social Queues</p>
+        <div class="stack stack-gap">
+          <p>Social Queues was an internal workflow within Managed Actions, used by Reputation’s Managed Services team to manage social content on behalf of customers.</p>
+          <p>While the underlying infrastructure already leveraged Nuvi’s social technology, the Social Queues experience had not evolved with it. The workflow and UI relied on legacy patterns and internal processes, creating friction for Managed Services teams.</p>
+          <p>The project focused on modernizing the workflow and redesigning the UI to better align with Managed Actions and Nuvi, improve day-to-day efficiency, and create a more scalable foundation for supporting customers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="section">Users</h2>
+      <div class="col" style="padding-top:13px">
+        <p>Social Queues was primarily used by Managed Services teams who managed social content for multiple customers and locations. Their work was highly recurring, requiring them to create, review, approve, and publish content on weekly or monthly schedules while tracking location-specific requirements.</p>
+        <p class="sub" style="margin-top:24px">Workarounds</p>
+        <p style="margin-top:16px">Due to limitations in Social Queues, some specialists used Social Campaigns to bulk-create and publish content through Nuvi’s newer technology, forcing them to split their workflow across multiple areas of the product.</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="section">Problems</h2>
+      <div class="col">
+        <p>Social Queues had become outdated, difficult to navigate, and disconnected from how Managed Services teams worked. While the underlying social technology was already powered by Nuvi, the workflow and UI hadn’t evolved to leverage its capabilities.</p>
+        <img class="blk" style="margin-top:24px" src="assets/case-study-5/blk-01-v2.jpg" alt="Workarounds — illustration" width="1336" height="760" loading="lazy">
+        <p class="sub">Fragmented Workflow</p>
+        <p>Creation, review, approval, and publishing lacked clear stages, forcing teams to rely on workarounds and even move outside the platform for some instances.</p>
+        <div class="rule"></div>
+        <p class="sub">Inefficient Approvals</p>
+        <p>Customer review and approval workflows were cumbersome, with limited support for submitter/approver roles and no streamlined way to manage rejections or revisions.</p>
+        <div class="rule"></div>
+        <p class="sub">Limited Content Controls</p>
+        <p>Users lacked important tools for managing content at scale, including post previews, shared media libraries, albums, and location-based customization.</p>
+        <div class="rule"></div>
+        <img class="blk" src="assets/case-study-5/blk-02-v2.jpg" alt="Limited Content Controls — illustration" width="1336" height="760" loading="lazy">
+        <p class="sub" style="margin-top:24px">Inconsistent Experience</p>
+        <p>Social Queues didn't follow the familiar patterns used across Nuvi social, Actions and Managed Actions, making navigation and task management less intuitive for teams already working within those systems.</p>
+        <div class="rule"></div>
+        <div class="stack stack-gap">
+          <p>These workflow inefficiencies made it harder for Managed Services teams to manage growing volumes of customers, locations, and recurring social programs. Improving operational efficiency created an opportunity to support more customer programs and increase revenue capacity.</p>
+          <p>Modernize Social Queues by adapting the existing implementation to better surface Nuvi's capabilities, align with Managed Actions, and create a more efficient, scalable workflow for Managed Services.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="section">Research Insights</h2>
+      <div class="col">
+        <p>Working directly with Managed Services helped validate the workflow and uncover needs beyond the original requirements.</p>
+        <p class="sub">Key Learnings</p>
+        <div class="list">
+          <p><span class="arrow">→</span> <strong>Users preferred configuring a queue and assigning locations at the same time, reducing back-and-forth and making setup faster. Product wanted it like B.</strong></p>
+        </div>
+        <button type="button" class="zoomable" style="margin-top:16px" data-zoom="assets/case-study-5/key-a.webp" data-title="Setup A: Tenant level with location groups" aria-label="Expand diagram: Setup A: Tenant level with location groups"><img class="blk" src="assets/case-study-5/key-a.webp" alt="Setup A: Tenant level with location groups" width="2000" height="880" loading="lazy"><span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5"/></svg></span></button>
+        <button type="button" class="zoomable" style="margin-top:16px" data-zoom="assets/case-study-5/key-b.webp" data-title="Setup B: Subscribe and set up each location" aria-label="Expand diagram: Setup B: Subscribe and set up each location"><img class="blk" src="assets/case-study-5/key-b.webp" alt="Setup B: Subscribe and set up each location" width="2000" height="880" loading="lazy"><span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5"/></svg></span></button>
+        <div class="rule" style="margin-top:24px"></div>
+        <div class="list" style="margin-top:16px">
+          <p><span class="arrow">→</span> <strong>Failed and “Action Required” posts were a regular part of the workflow, requiring support for retries, troubleshooting, manual publishing, and closing failed posts.</strong></p>
+          <div class="rule"></div>
+          <p><span class="arrow">→</span> <strong>Teams needed flexibility to support different requirements within the same queue, reducing unnecessary configurations while accommodating complex customer programs.</strong></p>
+          <div class="rule"></div>
+          <p><span class="arrow">→</span> <strong>The initial structure split queue setup, creation, and published content into standalone pages. We instead integrated them into existing Managed Services and Nuvi workflows, reducing fragmentation and unnecessary product surface area.</strong></p>
+        </div>
+        <img class="blk" style="margin-top:24px" src="assets/case-study-5/blk-05-v2.jpg" alt="Key Learnings — illustration" width="1336" height="760" loading="lazy">
+        <p>The research established three principles: make setup faster, design for real operational workflows, and provide flexibility at scale.</p>
+      </div>
+    </section>
+
+    <div class="wide"><img class="blk" src="assets/case-study-5/blk-06-v7.webp" alt="Key Learnings — illustration" width="2320" height="769" loading="lazy"></div>
+
+    <section class="row" style="margin-top:34px">
+      <h2 class="section section-serif sol-title">Solutions</h2>
+      <div class="col" style="padding-top:13px">
+        <p>We redesigned Social Queues around familiar Managed Services workflows while adapting the existing implementation to better leverage Nuvi’s capabilities.</p>
+        <img class="blk" src="assets/case-study-5/blk-07-v3.webp" alt="Key Learnings — illustration" width="2000" height="1137" loading="lazy">
+        <p class="sub" style="margin-top:24px">Familiar Workflow</p>
+        <p>Introduced the three-panel layout used across Actions and typical Managed Actions setup for consistent navigation that met users in a consistent place. Added structured ticketing and staging for clearer ownership and content status.</p>
+        <div class="rule"></div>
+        <button type="button" class="zoomable" data-zoom="assets/case-study-5/key-c.webp" data-title="Ticket Workflow: how a post ticket moves from creation to a published post" aria-label="Expand diagram: Ticket Workflow: how a post ticket moves from creation to a published post"><img class="blk" src="assets/case-study-5/key-c.webp" alt="Ticket Workflow: how a post ticket moves from creation to a published post" width="2000" height="880" loading="lazy"><span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5"/></svg></span></button>
+        <p class="sub" style="margin-top:24px">Streamlined Approvals</p>
+        <p>Connected Social Queues to Nuvi’s publishing experience, allowing customers to review, approve, or reject directly through the social calendar.</p>
+        <div class="rule"></div>
+        <img class="blk" src="assets/case-study-5/blk-09-v3.webp" alt="Streamlined Approvals — illustration" width="2000" height="1137" loading="lazy">
+        <p class="sub" style="margin-top:24px">Built for Real-World Scenarios</p>
+        <p>Added clearer states and actions for failed posts, retries, and troubleshooting. Supported location-aware content variations without requiring unnecessary queues.</p>
+        <div class="rule"></div>
+        <img class="blk" src="assets/case-study-5/blk-10-v3.webp" alt="Built for Real-World Scenarios — illustration" width="2000" height="1137" loading="lazy">
+        <p class="sub" style="margin-top:24px">Leverage, Don’t Rebuild</p>
+        <p>Adapted the existing Nuvi technology and codebase rather than rebuilding social functionality, creating a more cohesive and scalable Managed Services experience.</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2 class="section">Retrospective</h2>
+      <div class="col">
+        <img class="blk" src="assets/case-study-5/blk-11-v3.webp" alt="Leverage, Don’t Rebuild — illustration" width="2000" height="1135" loading="lazy">
+        <img class="blk" style="margin-top:23px" src="assets/case-study-5/blk-12-v1.webp" alt="Leverage, Don’t Rebuild — illustration" width="2000" height="1135" loading="lazy">
+        <p style="margin-top:23px">The redesign helped mitigate a key customer churn risk while creating a more scalable workflow for Managed Services. By reducing operational friction, enabling mobile workflows, and better leveraging Nuvi’s existing social capabilities, the team could support more customers and locations without a proportional increase in effort—creating greater capacity for additional programs and revenue.</p>
+        <div class="stack stack-gap">
+          <p>This project reinforced the importance of designing with existing technology, not around it. Close collaboration with Engineering and Managed Services required balancing user needs, technical constraints, and workflow efficiency through continuous iteration.</p>
+          <p>For Phase 2, I’d introduce AI-generated post drafts based on the client’s content strategy, brand voice, and top-performing posts. This would help speed up content creation and give users a strong starting point. I’d also add a “Make a Suggestion” option during content review, allowing clients to request edits instead of having to simply approve or reject a post. This creates a more collaborative review process and gives clients more flexibility.</p>
+          <p>Rather than building something entirely new, the opportunity was to unlock more value from capabilities that already existed by organizing them into a workflow that better served the people using them.</p>
+        </div>
+        <p class="retro-note"><em>Disclaimer: UI refreshed for portfolio presentation. Core functionality and launch metrics reflect the shipped product.</em></p>
+      </div>
+    </section>
+
+<div class="wide proto" id="interactive-prototype">
+  <h2 class="section">Interactive Prototype</h2>
+  <p class="proto-intro">Click around this live prototype I made for this feature!</p>
+  <div class="proto-box proto-box--p3 proto-box--cs5" style="background-image:url(assets/case-study-5/proto-bg.jpg)">
+    <div class="p3-slot p3-slot--cs5"><div class="p3-viewport" data-proto5 role="group" aria-label="Interactive prototype of Social Queues"><div class="p3-screen is-active"><img src="assets/case-study-5/proto/p01.webp?v=3" alt="Social Queues: Managed Services settings" width="1440" height="1571" loading="lazy"></div></div></div>
+  </div>
+</div>
+  </main>
+
+  <div class="page-end"></div>
+
+<a class="proto-fab" href="#interactive-prototype" data-proto-fab aria-label="Jump to the interactive prototype">
+  <span class="proto-fab-label">Prototype</span>
+  <span class="proto-fab-arrow" aria-hidden="true">→</span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/ps2-field.js?v=7"></script>
+<script src="assets/neat.js"></script>
+<script src="assets/case-study.js?v=20261108c"></script>
+<script src="assets/case-study-5/prototype.js?v=3"></script>
+<script src="assets/view-toggle.js?v=4"></script>
+<script src="assets/click-sound.js?v=20261014b" defer></script>
+<script>
+/* Key Learnings diagrams: tap/click to expand in an overlay. Esc, the close button, or a click outside the diagram closes it. */
+(function () {
+  var triggers = document.querySelectorAll('.zoomable[data-zoom]'); if (!triggers.length) return;
+  var box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Expanded diagram');
+  box.innerHTML = '<button type="button" class="lightbox__close" aria-label="Close"><svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="lightbox__stage"><img alt=""></div>';
+  document.body.appendChild(box);
+  var img = box.querySelector('img'), closeBtn = box.querySelector('.lightbox__close'), last = null;
+  function open(t) { last = t; img.src = t.getAttribute('data-zoom'); img.alt = t.getAttribute('data-title') || ''; box.setAttribute('aria-label', img.alt); box.classList.add('is-open'); document.documentElement.style.overflow = 'hidden'; closeBtn.focus(); }
+  function close() { box.classList.remove('is-open'); document.documentElement.style.overflow = ''; if (last) last.focus(); }
+  Array.prototype.forEach.call(triggers, function (t) { t.addEventListener('click', function () { open(t); }); });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lightbox__stage')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) close(); });
+})();
+</script>
+</body>
+</html>

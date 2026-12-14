@@ -25,9 +25,10 @@
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.view === view); });
     refit();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    history.replaceState(null, '', p ? '#prototype' : location.pathname + location.search);
+    var base = location.pathname.replace(/-prototype(\.html)?$/, '$1');
+    history.replaceState(null, '', (p ? base.replace(/(\.html)?$/, '-prototype$1') : base) + location.search);
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { set(t.dataset.view); }); });
   window.addEventListener('resize', function () { if (!refitting) refit(); });
-  if (location.hash === '#prototype') set('prototype');
+  if (location.hash === '#prototype' || /-prototype(\.html)?$/.test(location.pathname)) set('prototype');
 })();
