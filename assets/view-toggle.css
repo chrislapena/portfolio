@@ -1,0 +1,18 @@
+/* Case Study / Prototype switch at the right of the top bar (desktop-prototype case studies) */
+.view-toggle { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; background: linear-gradient(180deg, rgba(255,255,255,.68), rgba(255,255,255,.56)); border: 1px solid rgba(255,255,255,.7); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 4px 16px rgba(20,30,80,.12); }
+.view-toggle::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(20,30,80,.16), inset 0 1px 0 #fff; transition: transform .28s cubic-bezier(.3,.7,.3,1); }
+.view-toggle button { position: relative; border: 0; background: none; padding: 7px 18px; font: 400 13px/1.2 "Alpha Lyrae", Alexandria, sans-serif; -webkit-text-stroke: .4px currentColor; color: #0b1b2a; cursor: pointer; white-space: nowrap; }
+.view-toggle button:focus-visible { outline: 2px solid #35b5ff; outline-offset: 2px; }
+@media (max-width: 900px) { .view-toggle { right: 24px; } }
+@media (max-width: 440px) { .view-toggle button { padding: 7px 12px; font-size: 12px; } }
+.is-proto-view .view-toggle::before { transform: translateX(100%); }
+
+/* the prototype lives only under the Prototype tab */
+.proto, .proto-fab { display: none !important; }
+.is-proto-view .band { display: flex; align-items: center; justify-content: center; height: auto !important; min-height: calc(100svh - 64px); padding: 24px 0 !important; box-sizing: border-box; background-size: cover !important; }
+.is-proto-view .band > :not(.proto), .is-proto-view main > *, .is-proto-view .page-end { display: none !important; }
+.is-proto-view .band > .proto { display: block !important; width: 100%; max-width: none; margin: 0; padding: 0 24px; box-sizing: border-box; animation: view-in .35s ease; }
+.band > .proto .section, .band > .proto .proto-intro { display: none; }
+.band > .proto .proto-box { display: flex; justify-content: center; height: auto; min-height: 0; padding: 0; background: none !important; overflow: visible; }
+@keyframes view-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view-toggle::before { transition: none; } .is-proto-view .band > .proto { animation: none; } }

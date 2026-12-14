@@ -28,12 +28,17 @@
 <link rel="preload" as="image" href="assets/case-study-2/hero-re31g-mock.png" media="(min-width: 441px)">
 <link rel="preload" as="image" href="assets/case-study-2/hero-re31e-mock-m.png" media="(max-width: 440px)">
 <link rel="stylesheet" href="assets/case-study.css?v=20261116d">
+<link rel="stylesheet" href="assets/view-toggle.css?v=3">
 </head>
 <body>
 
   <header class="nav">
     <canvas id="nav-gradient" class="nav-gradient-canvas"></canvas>
     <a class="nav-back" href="./">← Back</a>
+    <div class="view-toggle" role="tablist" aria-label="Choose a view">
+      <button type="button" role="tab" data-view="story" aria-selected="true">Case Study</button>
+      <button type="button" role="tab" data-view="prototype" aria-selected="false">Prototype</button>
+    </div>
   </header>
 
   <div class="band band--img band--stack band--m-stack band--cs2" style="background-image:url(assets/case-study-2/hero-bg-m-v2.jpg)">
@@ -190,6 +195,7 @@
 <script src="assets/neat.js"></script>
 <script src="assets/case-study.js?v=20261108c"></script>
 <script src="assets/case-study-2/prototype.js?v=8"></script>
+<script src="assets/view-toggle.js?v=3"></script>
 <script src="assets/click-sound.js?v=20261014b" defer></script>
 </body>
 </html>

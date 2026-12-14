@@ -27,6 +27,7 @@
 <link rel="preload" as="image" href="assets/case-study-5/hero-bg-v2.jpg">
 <link rel="preload" as="image" href="assets/case-study-5/hero-mock-v4.png">
 <link rel="stylesheet" href="assets/case-study.css?v=20261209">
+<link rel="stylesheet" href="assets/view-toggle.css?v=3">
 <style>
   /* Key Learnings diagrams: click to expand in an overlay */
   .zoomable { position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(20, 24, 33, 0.1); border-radius: 8px; background: #fff; overflow: hidden; cursor: zoom-in; font: inherit; color: inherit; text-align: left;
@@ -52,6 +53,10 @@
   <header class="nav">
     <canvas id="nav-gradient" class="nav-gradient-canvas"></canvas>
     <a class="nav-back" href="./">← Back</a>
+    <div class="view-toggle" role="tablist" aria-label="Choose a view">
+      <button type="button" role="tab" data-view="story" aria-selected="true">Case Study</button>
+      <button type="button" role="tab" data-view="prototype" aria-selected="false">Prototype</button>
+    </div>
   </header>
 
   <div class="band band--img band--stack band--r10" style="background-image:url(assets/case-study-5/hero-bg-v2.jpg)">
@@ -209,6 +214,7 @@
 <script src="assets/neat.js"></script>
 <script src="assets/case-study.js?v=20261108c"></script>
 <script src="assets/case-study-5/prototype.js?v=3"></script>
+<script src="assets/view-toggle.js?v=3"></script>
 <script src="assets/click-sound.js?v=20261014b" defer></script>
 <script>
 /* Key Learnings diagrams: tap/click to expand in an overlay. Esc, the close button, or a click outside the diagram closes it. */
