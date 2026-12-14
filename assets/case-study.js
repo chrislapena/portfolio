@@ -155,8 +155,7 @@
     8: [[4,54,64,44,2,'Close'],[0,205,393,165,9,'Open ticket']],   // Actions slides up over Staff, so its top-left is a close X that slides it back down
     9: [[4,54,64,44,8,'Back'],[20,740,353,64,1,'Reset prototype','btn']],   // the "Reset Prototype" button from the Figma file (353x64)
     10: [[4,54,64,44,1,'Back'],[18,746,357,61,0,'Ticket created','dead'],[249,758,112,32,8,'See in Actions']],   // the toast body is a blocker so taps never reach the card under it
-    12: [[4,54,64,44,1,'Back']],
-    13: [[343,77,38,38,2,'Close']]
+    12: [[4,54,64,44,1,'Back']]
   };
   document.querySelectorAll('[data-proto]').forEach(function (box) {
     var phone = box.querySelector('.proto-phone');
@@ -169,18 +168,17 @@
     var cur = 1, pushTimer = null;
     // forward navigation "pushes" the new screen in from the right (iOS style): 1>2 Staff, 2>3 review, 1>5 all categories, 1>12 category detail, 8>9 ticket detail
     var PUSH = { '1>2': 1, '2>3': 1, '1>5': 1, '1>12': 1, '8>9': 1 };
-    // bottom sheets: 4>7 (new ticket), 5>6 (info sheet), 2>13 (ask about analysis) slide up over the current screen; dismissing them (7>4, 6>5, 13>2) slides them back down;
+    // bottom sheets: 4>7 (new ticket), 5>6 (info sheet), slide up over the current screen; dismissing them (7>4, 6>5) slides them back down;
     // 10>8: Actions slides up from the toast's "See in Actions"; its X (8>2) slides it back down
-    var UP = { '4>7': 1, '5>6': 1, '2>13': 1, '10>8': 1 }, DOWN = { '7>4': 1, '6>5': 1, '13>2': 1, '8>2': 1 };
+    var UP = { '4>7': 1, '5>6': 1, '10>8': 1 }, DOWN = { '7>4': 1, '6>5': 1, '8>2': 1 };
     var PUSH_MS = 380, EASE_PUSH = 'cubic-bezier(0.32, 0.72, 0, 1)';
     // screens that are drawn as another screen plus an overlay: 4 = Staff + the "..." menu, 10 = Staff + the "Ticket created" alert
-    var BASE = { 4: '2', 10: '2' };
-    // Sheet screens 7 (new ticket), 6 (info sheet) and 13 (ask about analysis) are full frames with a dimmed backdrop baked in. For the transition only the
+    var BASE = { 4: '2', 10: '2', 13: '2' };   // 13 = the Follow-Up chat sheet (built in case-study-1-chat.js)
+    // Sheet screens 7 (new ticket) and 6 (info sheet) are full frames with a dimmed backdrop baked in. For the transition only the
     // sheet itself slides; the screen underneath stays put while a black dim (the frames bake in 37%: white -> #a0a0a0) fades over it.
     var SHEETS = {
       7:  { under: 2, top: 58,  fades: [[0, 0, 393, 58]] },    // top strip: dimmed status bar area above the sheet
-      6:  { under: 5, top: 570, fades: [], keep: true },     // stays over the live (scrollable) list instead of handing over to the full frame
-      13: { under: 2, top: 58,  fades: [[0, 0, 393, 58]] }
+      6:  { under: 5, top: 570, fades: [], keep: true }     // stays over the live (scrollable) list instead of handing over to the full frame
     };
     var DIM = 0.373;
     function crop(n, x, y, w, h) {
@@ -231,6 +229,7 @@
     menuImg.src = 'assets/case-study-1/proto/menu.png?v=20261111'; menuImg.alt = ''; menuImg.draggable = false;
     menuImg.style.cssText = 'display:block;width:100%;height:100%;pointer-events:none;';
     menu.appendChild(menuImg); phone.appendChild(menu);
+    var chat = window.createFollowUp(phone, function () { go(2); });
     var TOAST_OFF = 'translateY(' + ((H - TOAST.y) / TOAST.h * 100) + '%)';
     function hideToast() {
       clearTimeout(toastTimer);
@@ -265,6 +264,7 @@
       clearTimeout(pushTimer);
       var leavingToast = cur === 10 && n !== 10;
       hidePieces();
+      if (n === 13) chat.open(); else chat.close(cur === 13 && n === 2 && !soft);
       if (AUTO[n]) timer = setTimeout(function () { go(AUTO[n][0], AUTO[n][2]); }, AUTO[n][1]);
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var push = !soft && !pop && !still && PUSH[cur + '>' + n];
@@ -370,6 +370,7 @@
       // tapping a dead spot flashes the tappable areas of the current screen for a second (skips full-screen "dismiss" areas)
       phone.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('.proto-hot')) return;
+        if (chat.isOpen()) return;
         Object.keys(layers).forEach(function (k) {
           if (layers[k].style.display === 'none') return;
           var hs = Array.prototype.slice.call(layers[k].querySelectorAll('.proto-hot'));

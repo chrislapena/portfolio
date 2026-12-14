@@ -743,3 +743,63 @@ svg.sol-f { width: 153.54px; height: 29.16px; overflow: visible; color: var(--in
 .p5-next:focus-visible { opacity: 1; }
 .proto-box--cs5 { height: auto; min-height: 760px; padding-top: 40px; padding-bottom: 40px; background-size: cover; }
 @media (max-width: 900px) { .proto-box--cs5 { min-height: 0; padding-top: 32px; padding-bottom: 32px; } }
+
+/* Trending Categories prototype: the Follow-Up chat sheet (built by case-study-1-chat.js). --u is one design px of the 393-wide frame */
+.fu { --u: calc(100cqw / 393); position: absolute; inset: 0; z-index: 2; isolation: isolate; }
+.fu img { display: block; width: 100%; height: auto; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.fu-dim { position: absolute; inset: 0; background: #000; opacity: .4; }
+.fu-sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--u) * 58); background: #fff; border-radius: calc(var(--u) * 14) calc(var(--u) * 14) 0 0; overflow: hidden; }
+.fu .fu-head { position: absolute; left: 0; top: 0; }
+.fu-thread { position: absolute; left: 0; right: 0; top: calc(var(--u) * 65); bottom: calc(var(--u) * 99); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.fu-thread::-webkit-scrollbar, .fu-row::-webkit-scrollbar { display: none; }
+.fu-msgs { padding-top: calc(var(--u) * 83); }   /* first question starts below the pinned card */
+.fu-backdrop { position: absolute; left: 0; right: 0; top: calc(var(--u) * 65); height: calc(var(--u) * 63); background: #fff; }
+.fu .fu-card { position: absolute; left: calc(var(--u) * 20); top: calc(var(--u) * 76); width: calc(var(--u) * 353); }
+.fu-turn1, .fu-q1, .fu-turn2, .fu-q2 { position: relative; overflow: hidden; }
+.fu-sugg { position: relative; height: calc(var(--u) * 151); overflow: hidden; }
+.fu .fu-sugg > img { margin-top: calc(var(--u) * -396); }
+.fu-cover { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 2; }
+.fu-cover--1 { top: calc(var(--u) * 100); }
+.fu-cover--2 { top: calc(var(--u) * 78); }
+.fu-turn2 { display: none; min-height: calc(var(--u) * 548); }
+.fu-q2 { height: calc(var(--u) * 482); }
+.fu-q1 { height: calc(var(--u) * 396); }
+.fu-foot { position: absolute; left: 0; right: 0; bottom: 0; }
+.fu-keys { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(calc(var(--u) * 280)); visibility: hidden; transition: transform .4s cubic-bezier(0, 0, .58, 1), visibility 0s .4s; }
+.fu-ghost { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 65); overflow: hidden; background: #fff; pointer-events: none; transition: opacity .4s cubic-bezier(0, 0, .58, 1); }
+.fu .fu-composer { left: calc(var(--u) * 16); top: calc(var(--u) * 12); width: calc(var(--u) * 313); height: calc(var(--u) * 43); border-radius: 99px; cursor: text; }
+.fu .fu-composer:disabled { display: none; }
+.fu .fu-send { left: calc(var(--u) * 337); top: calc(var(--u) * 38); width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; }
+.fu .fu-go { left: calc(var(--u) * 298); top: calc(var(--u) * 258); width: calc(var(--u) * 91); height: calc(var(--u) * 42); }
+.fu .fu-close { left: calc(var(--u) * 343); top: calc(var(--u) * 19); width: calc(var(--u) * 38); height: calc(var(--u) * 38); }
+
+/* states */
+.fu[data-state="typing"] .fu-keys { transform: translateY(0); visibility: visible; transition: transform .35s cubic-bezier(0, 0, .58, 1); }
+.fu[data-state="typing"] .fu-ghost { opacity: 0; transition-duration: .35s; }
+.fu[data-state="typing"] .fu-thread { bottom: calc(var(--u) * 379); transition: bottom .35s cubic-bezier(0, 0, .58, 1); }
+.fu[data-state="thinking2"] .fu-thread { transition: bottom .4s cubic-bezier(0, 0, .58, 1); }
+.fu[data-state="thinking"] .fu-q1 { height: calc(var(--u) * 86); }
+.fu[data-state="thinking"] .fu-turn1 { height: calc(var(--u) * 140); }
+.fu[data-state="thinking"] .fu-sugg { display: none; }
+.fu[data-state="thinking2"] .fu-turn2, .fu[data-state="answer2"] .fu-turn2 { display: block; }
+/* after Send the first answer's suggestions fade away underneath the new question */
+.fu[data-state="thinking2"] .fu-turn1, .fu[data-state="answer2"] .fu-turn1 { overflow: visible; height: calc(var(--u) * 396); }
+.fu[data-state="thinking2"] .fu-sugg, .fu[data-state="answer2"] .fu-sugg { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease-out, visibility 0s .4s; }
+.fu[data-state="thinking2"] .fu-q2 { height: calc(var(--u) * 64); }
+.fu-think { position: absolute; left: calc(var(--u) * 20); z-index: 3; display: none; align-items: center; gap: calc(var(--u) * 10); height: calc(var(--u) * 28); font: 400 calc(var(--u) * 17) / 1.3 Inter, -apple-system, sans-serif; color: #64666e; white-space: nowrap; }
+.fu[data-state="thinking"] .fu-turn1 .fu-think, .fu[data-state="thinking2"] .fu-turn2 .fu-think { display: flex; }
+.fu-status { display: grid; }
+.fu-status > span { grid-area: 1 / 1; }
+.fu-status > span:last-child { opacity: 0; }
+.fu-av { position: relative; flex: none; width: calc(var(--u) * 28); height: calc(var(--u) * 28); border-radius: 50%; background: linear-gradient(90deg, #d1e9ed, #dbe4ee 50%, #e6ddef); }
+.fu-spark { position: absolute; inset: 0; transition: transform .45s ease-in-out, opacity .45s ease-in-out; }
+.fu-spark svg { display: block; width: 100%; height: 100%; }
+.fu-spark.is-dip { transform: rotate(-45deg); opacity: .4; }
+
+/* suggestion and theme chips (scroll sideways) */
+.fu-row { position: absolute; left: 0; right: 0; height: calc(var(--u) * 32); display: flex; gap: calc(var(--u) * 8); padding-left: calc(var(--u) * 58); background: #fff; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; user-select: none; }
+.fu-chip { flex: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 100%; border-radius: 99px; font: 500 calc(var(--u) * 12) / 1 Inter, -apple-system, sans-serif; white-space: nowrap; }
+.fu-row--ask .fu-chip { background: linear-gradient(90deg, #d1e9ed, #dbe4ee 50%, #e6ddef); color: #004f5d; }
+.fu-row--theme .fu-chip { background: #fff; border: max(1px, var(--u)) solid #d9d9de; color: #64666e; }
+.fu-end { flex: none; width: calc(var(--u) * 4); }
+@media (prefers-reduced-motion: reduce) { .fu-keys, .fu-ghost, .fu-thread, .fu-sugg, .fu-spark { transition: none !important; } }

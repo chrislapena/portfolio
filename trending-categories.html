@@ -23,21 +23,52 @@
 <meta name="description" content="Case study: transforming static insights into a real-time, action-oriented experience that doubled mobile app DAU/MAU from 20% to 40%.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;900&family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;900&family=Italiana&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/case-study-1/bg-hero.jpg">
 <link rel="preload" as="image" href="assets/case-study-1/hero-1.png">
-<link rel="stylesheet" href="assets/case-study.css?v=20261113b">
+<link rel="stylesheet" href="assets/case-study.css?v=20261213j">
+<style>
+/* a glass Case Study / Prototype switch at the right of the top bar */
+.band { position: relative; }
+.view-toggle { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; background: linear-gradient(180deg, rgba(255,255,255,.68), rgba(255,255,255,.56)); border: 1px solid rgba(255,255,255,.65); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 8px 24px rgba(20,30,80,.18), inset 0 1px 0 rgba(255,255,255,.7); }
+.view-toggle::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(20,30,80,.16), inset 0 1px 0 #fff; transition: transform .28s cubic-bezier(.3,.7,.2,1); }
+.view-toggle button { position: relative; border: 0; background: none; padding: 7px 18px; font: 600 13px/1.2 Alexandria, sans-serif; color: #0b1b2a; cursor: pointer; white-space: nowrap; transition: color .2s; }
+.view-toggle button[aria-selected="true"] { color: #0b1b2a; }
+.view-toggle button:focus-visible { outline: 2px solid #35b5ff; outline-offset: 2px; }
+@media (max-width: 900px) { .view-toggle { right: 24px; } }
+@media (max-width: 440px) { .view-toggle button { padding: 7px 12px; font-size: 12px; } }
+.is-proto-view .view-toggle::before { transform: translateX(100%); }
+.proto-fab, .proto { display: none; }
+.is-proto-view .band { min-height: calc(100svh - 64px); height: auto; padding: 16px 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.is-proto-view .band-shot, .is-proto-view main > section, .is-proto-view .page-end { display: none; }
+.is-proto-view main > .proto { display: block; }
+.is-proto-view .band > .proto { display: block; margin: 0; padding: 0; max-width: none; width: 100%; animation: view-in .35s ease; }
+.band > .proto .section, .band > .proto .proto-intro { display: none; }
+.band > .proto .proto-box { height: auto; padding: 0; background: none !important; overflow: visible; }
+.band > .proto .proto-device { zoom: var(--device-zoom, 1); }
+@keyframes view-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view-toggle::before { transition: none; } .is-proto-view .band > .proto { animation: none; } }
+/* Prototype view: a light grey phone, frame, bezel and buttons in one colour; the island stays black */
+.is-proto-view .proto-device { background: #d3d5d9; box-shadow: 0 24px 50px rgba(20, 30, 50, .18); }
+.is-proto-view .proto-bezel { background: #d3d5d9; }
+.is-proto-view .proto-device::before, .is-proto-view .proto-device::after, .is-proto-view .proto-bezel::before { background: #d3d5d9; }
+.is-proto-view .proto-device::before { box-shadow: 0 52px 0 0 #d3d5d9; }
+</style>
 </head>
 <body>
 
   <header class="nav">
     <canvas id="nav-gradient" class="nav-gradient-canvas"></canvas>
     <a class="nav-back" href="./">← Back</a>
+    <div class="view-toggle" role="tablist" aria-label="Choose a view">
+      <button type="button" role="tab" data-view="story" aria-selected="true">Case Study</button>
+      <button type="button" role="tab" data-view="prototype" aria-selected="false">Prototype</button>
+    </div>
   </header>
 
   <div class="band" style="background:#0b1b2a url(assets/case-study-1/bg-hero.jpg) center / cover no-repeat">
     <div class="band-shot">
-      <img src="assets/case-study-1/banner-photo6.png" alt="Trending Categories mobile screens: home with positive and negative categories, the Staff category, and the Ask About Analysis chat" width="2530" height="1704" style="height:auto">
+      <img src="assets/case-study-1/banner-photo6-v4.png" alt="Trending Categories mobile screens: home with positive and negative categories, the Staff category, and the Follow-Up chat" width="2530" height="1704" style="height:auto">
     </div>
   </div>
 
@@ -126,8 +157,8 @@
         <p class="sub">Solving for Basic Insights by Turning Them into Directional Signals</p>
         <p>Traditional Category Insights on web focused primarily on static category strength, sentiment, and historical performance, while the new Trending Categories reframed the experience around directional movement, relative change over time, and prioritization of high-impact issues — shifting the product from retrospective reporting toward real-time operational awareness. Added in web too.</p>
         <div class="rule"></div>
-        <div class="panel" style="background:#0b1b2a url(assets/case-study-1/bg-panel-b.jpg) center / cover no-repeat"><img src="assets/case-study-1/sol-photo3.png" alt="Home, the Staff category and a Google review" style="--w:444px" width="2530" height="1704"></div>
-        <div class="panel" style="margin-top:16px; background:#0b1b2a url(assets/case-study-1/bg-panel-c.jpg) center / cover no-repeat"><img src="assets/case-study-1/sol-photo4.png" alt="Staff category and the Ask About Analysis chat" style="--w:298px" width="1658" height="1704"></div>
+        <div class="panel" style="background:#0b1b2a url(assets/case-study-1/bg-panel-b.jpg) center / cover no-repeat"><img src="assets/case-study-1/sol-photo3-v3.png" alt="Home, the Staff category and a Google review" style="--w:444px" width="2530" height="1704"></div>
+        <div class="panel" style="margin-top:16px; background:#0b1b2a url(assets/case-study-1/bg-panel-c.jpg) center / cover no-repeat"><img src="assets/case-study-1/sol-photo4-v4.png" alt="Staff category and the Follow-Up chat" style="--w:298px" width="1658" height="1704"></div>
         <div class="panel" style="margin-top:16px; background:#0b1b2a url(assets/case-study-1/bg-panel-c.jpg) center / cover no-repeat"><img src="assets/case-study-1/sol-photo2.png?v=20261110b" alt="Creating a ticket from the quotes page and the ticket detail screen" style="--w:600px" width="3194" height="1704"></div>
         <p class="sub">Solving for Location-Level Actionability</p>
         <p>The experience was designed around real operational workflows, particularly daily location standups where managers review recent customer feedback, identify priority issues, and align or assign staff actions, with Trending Categories surfacing evolving location-level problems, AI summaries providing quick understanding of emerging themes, connecting insights to real customer quotes, and enabling fast decision-making without requiring deep analysis or traditional reporting workflows.</p>
@@ -195,7 +226,6 @@
                 <img class="scr-head scr-head-b" src="assets/case-study-1/proto/wait-head-b.png" alt="" width="786" height="196" draggable="false">
                 <div class="scr-ind"></div>
               </div>
-              <img class="proto-screen" data-screen="13" src="assets/case-study-1/proto/p13.png?v=20261110c" alt="Prototype screen 13" width="786" height="1704" draggable="false">
             </div>
           </div>
         </div>
@@ -213,8 +243,35 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/ps2-field.js?v=7"></script>
 <script src="assets/neat.js"></script>
-<script src="assets/case-study.js?v=20261112a"></script>
+<script src="assets/case-study-1-chat.js?v=20261213k"></script>
+<script src="assets/case-study.js?v=20261213"></script>
 
 <script src="assets/click-sound.js?v=20261014b" defer></script>
+<script>
+// The top-bar switch. In the Prototype view the prototype block moves up into the hero and the story is hidden.
+(function () {
+  var band = document.querySelector('.band'), proto = document.getElementById('interactive-prototype');
+  var home = proto.parentNode, after = proto.nextSibling, device = proto.querySelector('.proto-device');
+  var tabs = document.querySelectorAll('.view-toggle button');
+  function fit() {
+    // shrink the phone when the window is too short to hold it under the header and the switch
+    var room = window.innerHeight - 64 - 32;
+    device.style.setProperty('--device-zoom', Math.max(0.6, Math.min(1.15, room / 705)));
+  }
+  function set(view) {
+    var p = view === 'prototype';
+    if (p) band.appendChild(proto); else home.insertBefore(proto, after);
+    document.documentElement.classList.toggle('is-proto-view', p);
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.view === view); });
+    fit();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    history.replaceState(null, '', p ? '#prototype' : location.pathname + location.search);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { set(t.dataset.view); }); });
+  window.addEventListener('resize', fit);
+  if (location.hash === '#prototype') set('prototype');
+})();
+</script>
+
 </body>
 </html>
