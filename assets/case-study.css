@@ -275,6 +275,7 @@
     object-fit: fill;
   }
   .shot-research { aspect-ratio: 668 / 248; }
+.shot-explored { aspect-ratio: 3864 / 2134; margin-top: 48px; }
 
   .panel {
     min-height: 368px;
