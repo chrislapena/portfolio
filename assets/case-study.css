@@ -803,3 +803,7 @@ svg.sol-f { width: 153.54px; height: 29.16px; overflow: visible; color: var(--in
 .fu-row--theme .fu-chip { background: #fff; border: max(1px, var(--u)) solid #d9d9de; color: #64666e; }
 .fu-end { flex: none; width: calc(var(--u) * 4); }
 @media (prefers-reduced-motion: reduce) { .fu-keys, .fu-ghost, .fu-thread, .fu-sugg, .fu-spark { transition: none !important; } }
+/* AI Personas banner: the artwork is extended sideways (same background) so it fills any window width */
+.band--img.band--cs4 .band-img { width: 100%; max-width: none; }
+@media (max-width: 900px) { .band--img.band--cs4:not(.band--stack) .band-img { height: 29.7vw; aspect-ratio: auto; } }
+@media (max-width: 600px) { .band--img.band--cs4:not(.band--stack) .band-img { height: 225px; } }
